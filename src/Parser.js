@@ -1,24 +1,25 @@
+const Scanner = require("./Scanner");
+
 class Parser {
   constructor(input) {
-    this.input = input;
-    this.current = 0;
+    this.scan = new Scanner(input);
+    this.currentToken = this.scan.nextToken();
+  }
+
+  nextToken() {
+    this.currentToken = this.scan.nextToken();
+  }
+
+  match(t) {
+    if (this.currentToken === t) {
+      this.nextToken();
+    } else {
+      throw new Error("syntax error");
+    }
   }
 
   parse() {
     this.expr();
-  }
-
-  peek() {
-    if (this.current < this.input.length) return this.input[this.current];
-    return "\0";
-  }
-
-  match(c) {
-    if (c === this.peek()) {
-      this.current++;
-    } else {
-      throw new Error("syntax error");
-    }
   }
 
   expr() {
@@ -27,21 +28,21 @@ class Parser {
   }
 
   digit() {
-    if (/[0-9]/.test(this.peek())) {
-      console.log("push " + this.peek());
-      this.match(this.peek());
+    if (/[0-9]/.test(this.currentToken)) {
+      console.log("push " + this.currentToken);
+      this.match(this.currentToken);
     } else {
       throw new Error("syntax error");
     }
   }
 
   oper() {
-    if (this.peek() === "+") {
+    if (this.currentToken === "+") {
       this.match("+");
       this.digit();
       console.log("add");
       this.oper();
-    } else if (this.peek() === "-") {
+    } else if (this.currentToken === "-") {
       this.match("-");
       this.digit();
       console.log("sub");
