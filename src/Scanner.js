@@ -5,6 +5,14 @@ function isDigit(c) {
   return c >= "0" && c <= "9";
 }
 
+function isAlpha(c) {
+  return (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || c === "_";
+}
+
+function isAlphaNumeric(c) {
+  return isAlpha(c) || isDigit(c);
+}
+
 class Scanner {
   constructor(input) {
     this.input = input;
@@ -40,10 +48,22 @@ class Scanner {
     return new Token(TokenType.NUMBER, n);
   }
 
+  identifier() {
+    const start = this.current;
+    while (isAlphaNumeric(this.peek())) this.advance();
+
+    const id = this.input.substring(start, this.current);
+    return new Token(TokenType.IDENT, id);
+  }
+
   nextToken() {
     this.skipWhitespace();
 
     const ch = this.peek();
+
+    if (isAlpha(ch)) {
+      return this.identifier();
+    }
 
     if (ch === "0") {
       this.advance();

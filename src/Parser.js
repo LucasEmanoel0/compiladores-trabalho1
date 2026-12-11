@@ -24,8 +24,19 @@ class Parser {
   }
 
   expr() {
-    this.number();
+    this.term();
     this.oper();
+  }
+
+  term() {
+    if (this.currentToken.type === TokenType.NUMBER) {
+      this.number();
+    } else if (this.currentToken.type === TokenType.IDENT) {
+      console.log("push " + this.currentToken.lexeme);
+      this.match(TokenType.IDENT);
+    } else {
+      throw new Error("syntax error");
+    }
   }
 
   number() {
@@ -36,12 +47,12 @@ class Parser {
   oper() {
     if (this.currentToken.type === TokenType.PLUS) {
       this.match(TokenType.PLUS);
-      this.number();
+      this.term();
       console.log("add");
       this.oper();
     } else if (this.currentToken.type === TokenType.MINUS) {
       this.match(TokenType.MINUS);
-      this.number();
+      this.term();
       console.log("sub");
       this.oper();
     }

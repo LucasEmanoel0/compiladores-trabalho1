@@ -3,6 +3,7 @@ const TokenType = Object.freeze({
   MINUS: "MINUS",
 
   NUMBER: "NUMBER",
+  IDENT: "IDENT",
 
   EOF: "EOF",
 });
