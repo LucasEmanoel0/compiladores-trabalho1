@@ -1,7 +1,5 @@
-const Scanner = require("./Scanner");
+const Parser = require("./Parser");
 
-const input = "289-85+0+69";
-const scan = new Scanner(input);
-for (let i = 0; i < 7; i++) {
-  console.log(scan.nextToken().toString());
-}
+const input = "45  + 89   -       876";
+const p = new Parser(input);
+p.parse();

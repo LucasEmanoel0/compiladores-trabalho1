@@ -23,6 +23,14 @@ class Scanner {
     }
   }
 
+  skipWhitespace() {
+    let ch = this.peek();
+    while (ch === " " || ch === "\r" || ch === "\t" || ch === "\n") {
+      this.advance();
+      ch = this.peek();
+    }
+  }
+
   number() {
     const start = this.current;
     while (isDigit(this.peek())) {
@@ -33,6 +41,8 @@ class Scanner {
   }
 
   nextToken() {
+    this.skipWhitespace();
+
     const ch = this.peek();
 
     if (ch === "0") {

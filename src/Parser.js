@@ -1,4 +1,5 @@
 const Scanner = require("./Scanner");
+const TokenType = require("./TokenType");
 
 class Parser {
   constructor(input) {
@@ -11,7 +12,7 @@ class Parser {
   }
 
   match(t) {
-    if (this.currentToken === t) {
+    if (this.currentToken.type === t) {
       this.nextToken();
     } else {
       throw new Error("syntax error");
@@ -23,28 +24,24 @@ class Parser {
   }
 
   expr() {
-    this.digit();
+    this.number();
     this.oper();
   }
 
-  digit() {
-    if (/[0-9]/.test(this.currentToken)) {
-      console.log("push " + this.currentToken);
-      this.match(this.currentToken);
-    } else {
-      throw new Error("syntax error");
-    }
+  number() {
+    console.log("push " + this.currentToken.lexeme);
+    this.match(TokenType.NUMBER);
   }
 
   oper() {
-    if (this.currentToken === "+") {
-      this.match("+");
-      this.digit();
+    if (this.currentToken.type === TokenType.PLUS) {
+      this.match(TokenType.PLUS);
+      this.number();
       console.log("add");
       this.oper();
-    } else if (this.currentToken === "-") {
-      this.match("-");
-      this.digit();
+    } else if (this.currentToken.type === TokenType.MINUS) {
+      this.match(TokenType.MINUS);
+      this.number();
       console.log("sub");
       this.oper();
     }
