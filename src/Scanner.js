@@ -1,3 +1,10 @@
+const Token = require("./Token");
+const TokenType = require("./TokenType");
+
+function isDigit(c) {
+  return c >= "0" && c <= "9";
+}
+
 class Scanner {
   constructor(input) {
     this.input = input;
@@ -16,24 +23,37 @@ class Scanner {
     }
   }
 
+  number() {
+    const start = this.current;
+    while (isDigit(this.peek())) {
+      this.advance();
+    }
+    const n = this.input.substring(start, this.current);
+    return new Token(TokenType.NUMBER, n);
+  }
+
   nextToken() {
     const ch = this.peek();
 
-    if (/[0-9]/.test(ch)) {
+    if (ch === "0") {
       this.advance();
-      return ch;
+      return new Token(TokenType.NUMBER, ch);
+    } else if (isDigit(ch)) {
+      return this.number();
     }
 
     switch (ch) {
       case "+":
+        this.advance();
+        return new Token(TokenType.PLUS, "+");
       case "-":
         this.advance();
-        return ch;
+        return new Token(TokenType.MINUS, "-");
+      case "\0":
+        return new Token(TokenType.EOF, "EOF");
       default:
-        break;
+        throw new Error("lexical error at " + ch);
     }
-
-    return "\0";
   }
 }
 
