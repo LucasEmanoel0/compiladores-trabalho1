@@ -1,0 +1,15 @@
+{
+  "name": "tradutor",
+  "version": "1.0.0",
+  "description": "Tradutor de expressões aritméticas para notação pós-fixa (Compiladores - Trabalho 1)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Lucas Emanoel Amaral Gomes",
+  "license": "MIT"
+}
