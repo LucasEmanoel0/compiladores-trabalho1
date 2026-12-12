@@ -8,6 +8,7 @@ const TokenType = Object.freeze({
   IDENT: "IDENT",
 
   LET: "LET",
+  PRINT: "PRINT",
 
   EOF: "EOF",
 });

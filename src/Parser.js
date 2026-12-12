@@ -20,7 +20,30 @@ class Parser {
   }
 
   parse() {
-    this.letStatement();
+    this.statements();
+  }
+
+  statements() {
+    while (this.currentToken.type !== TokenType.EOF) {
+      this.statement();
+    }
+  }
+
+  statement() {
+    if (this.currentToken.type === TokenType.PRINT) {
+      this.printStatement();
+    } else if (this.currentToken.type === TokenType.LET) {
+      this.letStatement();
+    } else {
+      throw new Error("syntax error");
+    }
+  }
+
+  printStatement() {
+    this.match(TokenType.PRINT);
+    this.expr();
+    console.log("print");
+    this.match(TokenType.SEMICOLON);
   }
 
   letStatement() {

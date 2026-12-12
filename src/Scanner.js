@@ -1,7 +1,10 @@
 const Token = require("./Token");
 const TokenType = require("./TokenType");
 
-const keywords = new Map([["let", TokenType.LET]]);
+const keywords = new Map([
+  ["let", TokenType.LET],
+  ["print", TokenType.PRINT],
+]);
 
 function isDigit(c) {
   return c >= "0" && c <= "9";
