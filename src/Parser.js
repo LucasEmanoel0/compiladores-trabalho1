@@ -5,6 +5,7 @@ class Parser {
   constructor(input) {
     this.scan = new Scanner(input);
     this.currentToken = this.scan.nextToken();
+    this.lines = [];
   }
 
   nextToken() {
@@ -17,6 +18,14 @@ class Parser {
     } else {
       throw new Error("syntax error");
     }
+  }
+
+  emit(command) {
+    this.lines.push(command);
+  }
+
+  output() {
+    return this.lines.join("\n");
   }
 
   parse() {
@@ -42,7 +51,7 @@ class Parser {
   printStatement() {
     this.match(TokenType.PRINT);
     this.expr();
-    console.log("print");
+    this.emit("print");
     this.match(TokenType.SEMICOLON);
   }
 
@@ -52,7 +61,7 @@ class Parser {
     this.match(TokenType.IDENT);
     this.match(TokenType.EQ);
     this.expr();
-    console.log("pop " + id);
+    this.emit("pop " + id);
     this.match(TokenType.SEMICOLON);
   }
 
@@ -65,7 +74,7 @@ class Parser {
     if (this.currentToken.type === TokenType.NUMBER) {
       this.number();
     } else if (this.currentToken.type === TokenType.IDENT) {
-      console.log("push " + this.currentToken.lexeme);
+      this.emit("push " + this.currentToken.lexeme);
       this.match(TokenType.IDENT);
     } else {
       throw new Error("syntax error");
@@ -73,7 +82,7 @@ class Parser {
   }
 
   number() {
-    console.log("push " + this.currentToken.lexeme);
+    this.emit("push " + this.currentToken.lexeme);
     this.match(TokenType.NUMBER);
   }
 
@@ -81,12 +90,12 @@ class Parser {
     if (this.currentToken.type === TokenType.PLUS) {
       this.match(TokenType.PLUS);
       this.term();
-      console.log("add");
+      this.emit("add");
       this.oper();
     } else if (this.currentToken.type === TokenType.MINUS) {
       this.match(TokenType.MINUS);
       this.term();
-      console.log("sub");
+      this.emit("sub");
       this.oper();
     }
   }
