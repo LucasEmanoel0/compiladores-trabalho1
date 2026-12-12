@@ -71,6 +71,25 @@ class Parser {
   }
 
   term() {
+    this.factor();
+    this.mulOper();
+  }
+
+  mulOper() {
+    if (this.currentToken.type === TokenType.MULT) {
+      this.match(TokenType.MULT);
+      this.factor();
+      this.emit("mul");
+      this.mulOper();
+    } else if (this.currentToken.type === TokenType.DIV) {
+      this.match(TokenType.DIV);
+      this.factor();
+      this.emit("div");
+      this.mulOper();
+    }
+  }
+
+  factor() {
     if (this.currentToken.type === TokenType.NUMBER) {
       this.number();
     } else if (this.currentToken.type === TokenType.IDENT) {

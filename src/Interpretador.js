@@ -1,6 +1,8 @@
 const CommandType = Object.freeze({
   ADD: "ADD",
   SUB: "SUB",
+  MUL: "MUL",
+  DIV: "DIV",
   PUSH: "PUSH",
   POP: "POP",
   PRINT: "PRINT",
@@ -60,6 +62,19 @@ class Interpretador {
           const arg2 = this.pop();
           const arg1 = this.pop();
           this.stack.push(arg1 - arg2);
+          break;
+        }
+        case CommandType.MUL: {
+          const arg2 = this.pop();
+          const arg1 = this.pop();
+          this.stack.push(arg1 * arg2);
+          break;
+        }
+        case CommandType.DIV: {
+          const arg2 = this.pop();
+          const arg1 = this.pop();
+          if (arg2 === 0) throw new Error("divisão por zero");
+          this.stack.push(Math.trunc(arg1 / arg2));
           break;
         }
         case CommandType.PUSH: {

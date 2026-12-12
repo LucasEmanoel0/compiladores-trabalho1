@@ -2,9 +2,9 @@ const Parser = require("./Parser");
 const Interpretador = require("./Interpretador");
 
 const input = `
-  let a = 42 + 2;
-  let b = 15 + 3;
-  print a + b;
+  let a = 42 + 5 * 2;
+  let b = a / 4 - 1;
+  print a + b * 2;
 `;
 
 const p = new Parser(input);

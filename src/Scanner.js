@@ -85,6 +85,12 @@ class Scanner {
       case "-":
         this.advance();
         return new Token(TokenType.MINUS, "-");
+      case "*":
+        this.advance();
+        return new Token(TokenType.MULT, "*");
+      case "/":
+        this.advance();
+        return new Token(TokenType.DIV, "/");
       case "=":
         this.advance();
         return new Token(TokenType.EQ, "=");
