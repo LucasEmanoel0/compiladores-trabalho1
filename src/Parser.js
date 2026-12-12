@@ -20,7 +20,17 @@ class Parser {
   }
 
   parse() {
+    this.letStatement();
+  }
+
+  letStatement() {
+    this.match(TokenType.LET);
+    const id = this.currentToken.lexeme;
+    this.match(TokenType.IDENT);
+    this.match(TokenType.EQ);
     this.expr();
+    console.log("pop " + id);
+    this.match(TokenType.SEMICOLON);
   }
 
   expr() {

@@ -1,6 +1,8 @@
 const Token = require("./Token");
 const TokenType = require("./TokenType");
 
+const keywords = new Map([["let", TokenType.LET]]);
+
 function isDigit(c) {
   return c >= "0" && c <= "9";
 }
@@ -53,7 +55,8 @@ class Scanner {
     while (isAlphaNumeric(this.peek())) this.advance();
 
     const id = this.input.substring(start, this.current);
-    return new Token(TokenType.IDENT, id);
+    const type = keywords.get(id) ?? TokenType.IDENT;
+    return new Token(type, id);
   }
 
   nextToken() {
@@ -79,6 +82,12 @@ class Scanner {
       case "-":
         this.advance();
         return new Token(TokenType.MINUS, "-");
+      case "=":
+        this.advance();
+        return new Token(TokenType.EQ, "=");
+      case ";":
+        this.advance();
+        return new Token(TokenType.SEMICOLON, ";");
       case "\0":
         return new Token(TokenType.EOF, "EOF");
       default:
