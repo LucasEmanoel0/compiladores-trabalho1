@@ -5,6 +5,10 @@ Trabalho 1 de Compiladores: um tradutor de expressões aritméticas da notação
 **Aluno:** Lucas Emanoel Amaral Gomes (20250071250)
 **Linguagem:** JavaScript (Node.js)
 
+## 🎥 Vídeo
+
+[Assistir no Google Drive](https://drive.google.com/file/d/17V1jV4qduj8qUXK1o8sybcnpvXn1eJ6O/view?usp=sharing)
+
 ## Exemplo
 
 Entrada:
